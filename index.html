@@ -1,0 +1,339 @@
+TYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helping Hand Security | Your Safety, Our Promise</title>
+    <style>
+        /* Modern Reset & Theme Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary-blue: #0f172a; /* Deep, authoritative navy */
+            --accent-gold: #d4af37;  /* Premium, trustworthy gold */
+            --safe-green: #10b981;   /* Calm, secure green */
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Creative Logo Design: Guard Dog Badge */
+        .dog-logo {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #2d3748, #1a202c);
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .brand-name h1 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+        .brand-name span {
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .emergency-badge {
+            background-color: #dc2626;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        /* Hero Section - Designed for instant reassurance */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), 
+                        url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: var(--text-light);
+            padding: 8rem 5% 6rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        .hero h2 span {
+            color: var(--accent-gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #cbd5e1;
+        }
+
+        /* Dynamic Status Indicator (Creative Addition to build trust) */
+        .status-bar {
+            background-color: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--safe-green);
+            color: #34d399;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--safe-green);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Services Section */
+        .services-container {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h3 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 10px auto 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top-color: var(--accent-gold);
+        }
+
+        .service-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Dedicated Phone Button per Service */
+        .phone-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .phone-btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Area -->
+    <header>
+        <div class="logo-area">
+            <div class="dog-logo" title="Fierce Guard Dog Protection">🐕‍🦺</div>
+            <div class="brand-name">
+                <h1>Helping Hand</h1>
+                <span>Security Services</span>
+            </div>
+        </div>
+        <a href="tel:18005550100" class="emergency-badge">🚨 24/7 Hotline</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="status-bar">
+            <div class="pulse-dot"></div>
+            All Systems Operational & Patrols Active
+        </div>
+        <h2>Your Safety Is In <span>Safe Hands</span></h2>
+        <p>We deploy elite protective assets, state-of-the-art monitoring, and rapid response units so you can sleep soundly tonight.</p>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-container">
+        <div class="section-title">
+            <h3>Our Professional Protective Services</h3>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-content">
+                    <div class="service-icon">🏠</div>
+                    <h4>Residential Security</h4>
+                    <p>Smart home alarms, perimeter monitoring, and dedicated neighborhood K9 patrol units keeping your family safe.</p>
+                </div>
+                <a href="tel:18005550101" class="phone-btn">📞 Call Home Security</a>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-content">
+                    <div class="service-icon">🏢</div>
+                    <h4>Commercial Guarding</h4>
+                    <p>Access control, visible asset protection, static guards, and robust threat mitigation for your business assets.</p>
+                </div>
+                <a href="tel:18005550102" class="phone-btn">📞 Call Commercial Team</a>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-content">
+                    <div class="service-icon">⚡</div>
+                    <h4>Rapid Emergency Response</h4>
+                    <p>Tactical dispatch teams deployed instantly to your GPS location at the first click of distress.</p>
+                </div>
+                <a href="tel:18005550103" class="phone-btn">📞 Call Tactical Unit</a>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-content">
+                    <div class="service-icon">🕵️‍♂️</div>
+                    <h4>Executive & VIP Bodyguards</h4>
+                    <p>Discreet, highly trained close-protection officers tailored for high-profile events, transits, and personal safety.</p>
+                </div>
+                <a href="tel:18005550104" class="phone-btn">📞 Call Close Protection</a>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-content">
+                    <div class="service-icon">🌐</div>
+                    <h4>Cyber & Network Defense</h4>
+                    <p>24/7 monitoring of your digital infrastructure against hacking, data breaches, and corporate espionage threats.</p>
+                </div>
+                <a href="tel:18005550105" class="phone-btn">📞 Call Cyber Security</a>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div class="service-content">
+                    <div class="service-icon">🎟️</div>
+                    <h4>Event Crowd Control</h4>
+                    <p>Comprehensive event security architecture including screening, threat monitoring, and crowd de-escalation units.</p>
+                </div>
+                <a href="tel:18005550106" class="phone-btn">📞 Call Event Coordinators</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 Helping Hand Security. Fully Licensed, Bonded & Insured. Your peace of mind is our priority.</p>
+    </footer>
+
+</body>
+</html>
